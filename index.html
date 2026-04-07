@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANA AVRAAT SÖVÜCÜ 3000</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Impact:wght@400;700&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(45deg, #8B0000, #FF0000, #8B0000);
+            background-size: 400% 400%;
+            animation: gradient 3s ease infinite;
+            font-family: 'Impact', sans-serif;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            text-shadow: 0 0 20px #ffff00, 0 0 40px #ff0000;
+            margin-bottom: 20px;
+            animation: shake 0.5s infinite;
+            letter-spacing: 4px;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 2px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        button {
+            width: 380px;
+            height: 380px;
+            font-size: 2.2rem;
+            background: #000;
+            color: #ff0000;
+            border: 15px solid #ffff00;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 60px #ffff00, 0 0 100px #ff0000;
+            transition: all 0.2s;
+            animation: pulse 1.5s infinite;
+        }
+
+        button:active {
+            transform: scale(0.85);
+            background: #ff0000;
+            color: #ffff00;
+        }
+
+        button:hover {
+            box-shadow: 0 0 80px #ffff00, 0 0 130px #ff0000;
+        }
+
+        .counter {
+            margin-top: 30px;
+            font-size: 2rem;
+            text-shadow: 0 0 15px #ffff00;
+        }
+
+        .phrase {
+            margin-top: 40px;
+            font-size: 2.8rem;
+            min-height: 80px;
+            text-shadow: 0 0 20px #ffff00;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .skull {
+            position: absolute;
+            font-size: 8rem;
+            animation: skullFloat 4s ease-in-out infinite;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .skull1 { top: 10%; left: 8%; }
+        .skull2 { top: 70%; right: 10%; animation-delay: 1s; }
+        .skull3 { bottom: 20%; left: 15%; animation-delay: 2s; }
+
+        footer {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            font-size: 1.2rem;
+            text-shadow: 0 0 10px #ffff00;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="skull skull1">💀</div>
+    <div class="skull skull2">☠️</div>
+    <div class="skull skull3">💀</div>
+
+    <div class="container">
+        <h1>ANA AVRAAT SÖVÜCÜ 3000</h1>
+        <p style="font-size:1.8rem; margin-bottom:30px; text-shadow:0 0 15px #ffff00;">Her basışta farklı küfür + SESLİ okuyor!</p>
+        
+        <button onclick="sov()"> 
+            🔥 ANA AVRAAT SÖV 🔥<br>
+            <span style="font-size:1.1rem; opacity:0.8;">(Tıkla ve rahatla)</span>
+        </button>
+
+        <div class="counter" id="counter">0 defa sövdün</div>
+        
+        <div class="phrase" id="phrase"></div>
+    </div>
+
+    <footer>© 2026 - Gerçek erkeklerin sitesi • Ses Türkçe TTS ile çalışıyor</footer>
+
+    <script>
+        let count = 0;
+        
+        // Gerçek ana-avrat küfürleri (sesli okunacak)
+        const kufurler = [
+            "Ananı sikerim orospu çocuğu!",
+            "Amına koduğumun evladı!",
+            "Siktir git lan pezevenk!",
+            "Ana avradını sikerim senin!",
+            "Orospu çocuğu piç kurusu!",
+            "Ananın amına koyayım!",
+            "Sikik herif, ananı da avradını da sikerim!",
+            "Koduğumun amcığı, ananı sikerim!",
+            "Pezevenk oğlu pezevenk!",
+            "Ananın amı kadar genişsin lan!",
+            "Siktir git ananı da götür!",
+            "Orospunun evladı, ananı sikerim!",
+            "Amına koyayım senin ve aileni!",
+            "Ana avrat sövdüm sana piç!",
+            "Koduğumun orospusu, ananı sikerim!"
+        ];
+
+        function sov() {
+            count++;
+            document.getElementById("counter").textContent = count + " defa sövdün";
+
+            // Rastgele küfür seç
+            const randomIndex = Math.floor(Math.random() * kufurler.length);
+            const secilenKufur = kufurler[randomIndex];
+            
+            // Ekranda göster
+            const phraseEl = document.getElementById("phrase");
+            phraseEl.style.opacity = "0";
+            setTimeout(() => {
+                phraseEl.textContent = secilenKufur;
+                phraseEl.style.opacity = "1";
+            }, 150);
+
+            // SESLİ OKU (Türkçe TTS)
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(secilenKufur);
+                utterance.lang = 'tr-TR';
+                utterance.pitch = 0.9;     // biraz kalın ses
+                utterance.rate = 1.05;     // normal hız
+                utterance.volume = 1;
+                
+                // Ses biraz daha agresif çıksın diye
+                speechSynthesis.cancel();
+                speechSynthesis.speak(utterance);
+            } else {
+                alert("Tarayıcın ses özelliği desteklemiyor. Chrome veya Edge kullan.");
+            }
+
+            // Ekstra efekt: ekran titret
+            document.body.style.animation = 'shake 0.4s';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 500);
+        }
+
+        // Klavyeden SPACE tuşuyla da basabilsin
+        document.addEventListener('keydown', function(e) {
+            if (e.key === " ") {
+                e.preventDefault();
+                sov();
+            }
+        });
+
+        console.log("%cANA AVRAAT SÖVÜCÜ 3000 AKTİF! 🔥 Her tıkta sesli küfür gelecek.", "color:#ffff00; font-size:18px; font-weight:bold");
+    </script>
+</body>
+</html>
